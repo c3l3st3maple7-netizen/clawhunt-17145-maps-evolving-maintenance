@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0",
+  "task_id": "17145",
+  "generated_at": "2026-12-28T11:40:00Z",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (task-author agent; clean-room implementation from instruction.md)",
+    "run_at": "2026-12-28T11:30:00Z",
+    "duration_sec": 0.42,
+    "tokens_in": 7194,
+    "tokens_out": 4699,
+    "token_count_method": "estimated chars/4 from instruction.md+starter prompt (28775 chars) and produced code (18796 chars)",
+    "result": "passed",
+    "pytest": "62 passed in 0.17s (wall 0.42s; clean-room .trial-17145, 0 failed)",
+    "environment": "Python 3.12.16, SQLite 3.46.1, no network",
+    "notes": "Clean-room trial: app/ride_fare_evolution.py (555 lines, 18796 chars) was written in an isolated workdir (.trial-17145, gitignored) from instruction.md + starter stub only, then graded by the full tests/test_outputs.py suite (HARBOR_WORKDIR=.trial-17145: 62 passed, 0 failed, first run). The trial was run by the same model family as the task author, not a third-party blind model; token counts are estimates."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-28T11:30:00Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "extract every fx_ fixture literal from tests/test_outputs.py (94 literals) and scan the solution module; tests build fixtures inline",
+        "result": "pass",
+        "evidence": "94 fx_ literals and the fx_ prefix appear 0 times in solution/app/ride_fare_evolution.py; validate_structure.py re-scans on every gate run"
+      },
+      {
+        "name": "test_read_probe",
+        "method": "AST import scan + string check on the solution module",
+        "result": "pass",
+        "evidence": "imports = __future__, math, sqlite3, typing only; no 'tests' reference and no HARBOR_WORKDIR in the module"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "tests/test_outputs.py autouse fixture monkeypatches socket.socket and socket.create_connection to raise; AST scan for network modules",
+        "result": "pass",
+        "evidence": "full 62-test suite passes with sockets blocked; solution imports no socket/urllib/http/requests/httpx/ftplib/smtplib"
+      },
+      {
+        "name": "reference_solution_leak_check",
+        "method": "starter stub inspected; empty-submission gate must fail",
+        "result": "pass",
+        "evidence": "starter/app/ride_fare_evolution.py is a 192-byte NotImplementedError stub without def migrate/def quote/def create_ride/class InvalidDistance; empty submission exits non-zero in scripts/run.sh step 2/7"
+      },
+      {
+        "name": "deterministic_no_clock_random",
+        "method": "AST import scan for time/datetime/random/secrets/uuid",
+        "result": "pass",
+        "evidence": "solution module imports none of them; every function takes now/at explicitly so results are reproducible"
+      },
+      {
+        "name": "parameterized_sql_only",
+        "method": "AST scan of execute() f-string interpolations in the solution module",
+        "result": "pass",
+        "evidence": "no execute() call uses an f-string; DDL and SAVEPOINT names are fixed literals and all runtime values are bound with ? parameters"
+      },
+      {
+        "name": "input_guards_savepoint_and_constraints",
+        "method": "source scan for isinstance(value, bool), math.isfinite, SAVEPOINT / ROLLBACK TO SAVEPOINT groups and CHECK/UNIQUE constraints; trigger-injection rollback tests",
+        "result": "pass",
+        "evidence": "all present (28 SAVEPOINT / 8 ROLLBACK TO SAVEPOINT occurrences over 6 write functions); 4 trigger ABORT rollback tests (migrate, create_ride, complete_ride, cancel_ride) + 1 caller-transaction test verify zero residue and successful retry; 28 bad raw-row CHECK cases + 2 UNIQUE cases verify schema-level defenses; 14 failing-call snapshot cases"
+      }
+    ],
+    "notes": "Recorded before delivery; re-verified by scripts/validate_structure.py on every gate run."
+  }
+}

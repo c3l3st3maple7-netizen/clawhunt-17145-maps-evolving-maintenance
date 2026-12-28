@@ -1,0 +1,870 @@
+{
+  "task_id": "17145",
+  "python": "3.12.16",
+  "mutants": 86,
+  "killed": 86,
+  "kill_rate": 1.0,
+  "invalid": [],
+  "results": [
+    {
+      "label": "base_fare_900",
+      "description": "BASE_FARE_CENTS 800 -> 900",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "per_km_250",
+      "description": "PER_KM_CENTS 200 -> 250",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "per_min_60",
+      "description": "PER_MIN_CENTS 30 -> 60",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "night_bp_2500",
+      "description": "NIGHT_SURCHARGE_BP 2000 -> 2500",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "night_start_22",
+      "description": "NIGHT_START_HOUR 23 -> 22",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "night_end_6",
+      "description": "NIGHT_END_HOUR 5 -> 6",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "min_fare_1400",
+      "description": "MIN_FARE_CENTS 1500 -> 1400",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "surge_cap_15000",
+      "description": "SURGE_CAP_BP 20000 -> 15000",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "cancel_window_600",
+      "description": "CANCEL_FREE_WINDOW_SEC 300.0 -> 600.0",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "cancel_fee_400",
+      "description": "CANCEL_FEE_CENTS 500 -> 400",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "driver_share_70",
+      "description": "DRIVER_SHARE_PCT 80 -> 70",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "max_distance_1m",
+      "description": "MAX_DISTANCE_M 2_000_000 -> 1_000_000",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_public_constants_and_surface"
+      ]
+    },
+    {
+      "label": "bool_as_int",
+      "description": "_is_int accepts bool as int",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_validation_and_regression"
+      ]
+    },
+    {
+      "label": "is_number_accepts_bool",
+      "description": "_is_number accepts bool",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_validation_and_regression"
+      ]
+    },
+    {
+      "label": "isfinite_removed",
+      "description": "_is_number no longer rejects NaN/Inf",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_validation_and_regression"
+      ]
+    },
+    {
+      "label": "text_no_strip",
+      "description": "_require_text accepts whitespace-only strings",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_surge_validation_and_upsert"
+      ]
+    },
+    {
+      "label": "text_trimmed",
+      "description": "_require_text trims stored text",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_bool_nan_inf_and_text_guards_matrix"
+      ]
+    },
+    {
+      "label": "schema_version_min",
+      "description": "schema_version uses MIN(version)",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_v4_full_schema_columns_and_indexes"
+      ]
+    },
+    {
+      "label": "schema_version_zero",
+      "description": "schema_version returns 0 instead of None on empty table",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_init_db_only_control_table_and_version_none"
+      ]
+    },
+    {
+      "label": "migrate_target_123",
+      "description": "migrate rejects target 4",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_v4_full_schema_columns_and_indexes"
+      ]
+    },
+    {
+      "label": "migrate_regression_inclusive",
+      "description": "target == current raises MigrationRegression",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_stepwise_matches_single_shot"
+      ]
+    },
+    {
+      "label": "migrate_reapplies",
+      "description": "migrate ignores the applied set and re-inserts versions",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_stepwise_matches_single_shot"
+      ]
+    },
+    {
+      "label": "migrate_applied_at_shifted",
+      "description": "migrate writes applied_at = now + 1",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_v1_schema_columns"
+      ]
+    },
+    {
+      "label": "surge_requires_schema4",
+      "description": "set_surge requires schema >= 4",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_surge_validation_and_upsert"
+      ]
+    },
+    {
+      "label": "surge_lower_inclusive",
+      "description": "bp == 10000 rejected",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_surge_validation_and_upsert"
+      ]
+    },
+    {
+      "label": "surge_upper_exclusive",
+      "description": "bp == 20000 rejected",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_surge_validation_and_upsert"
+      ]
+    },
+    {
+      "label": "surge_updated_at_zero",
+      "description": "set_surge stores updated_at = 0.0",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_set_surge_validation_and_upsert"
+      ]
+    },
+    {
+      "label": "coupon_pct_limit_101",
+      "description": "PCT value 101 accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_coupon_validation"
+      ]
+    },
+    {
+      "label": "coupon_min_fare_negative",
+      "description": "negative min_fare_cents accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_coupon_validation"
+      ]
+    },
+    {
+      "label": "coupon_max_disc_negative",
+      "description": "negative max_discount_cents accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_coupon_validation"
+      ]
+    },
+    {
+      "label": "distance_zero_allowed",
+      "description": "distance_m == 0 accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v1_distance_only"
+      ]
+    },
+    {
+      "label": "distance_max_exclusive",
+      "description": "distance_m == 2000000 rejected",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v1_distance_rounding_edges"
+      ]
+    },
+    {
+      "label": "duration_negative_one",
+      "description": "duration_sec == -1 accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v1_distance_only"
+      ]
+    },
+    {
+      "label": "quote_v3_schema_gate_off",
+      "description": "quote version 3 allowed on schema 2",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_version_gates_and_empty_schema"
+      ]
+    },
+    {
+      "label": "coupon_below_v3_allowed",
+      "description": "coupon accepted on pricing version 2",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_version_gates_and_empty_schema"
+      ]
+    },
+    {
+      "label": "distance_round_floor",
+      "description": "distance_cents floors instead of ceil",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v1_distance_rounding_edges"
+      ]
+    },
+    {
+      "label": "v1_final_drops_distance",
+      "description": "v1 final_cents ignores distance",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_version_gates_and_empty_schema"
+      ]
+    },
+    {
+      "label": "time_round_floor",
+      "description": "time_cents floors minutes instead of ceil",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_time_rounding_and_no_floor"
+      ]
+    },
+    {
+      "label": "hour_mod_43200",
+      "description": "hour computed modulo half a day",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_gap_is_filled_without_data_loss"
+      ]
+    },
+    {
+      "label": "night_start_strict",
+      "description": "night starts strictly after 23:00",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_night_boundaries"
+      ]
+    },
+    {
+      "label": "night_end_inclusive",
+      "description": "night includes 05:00",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_night_boundaries"
+      ]
+    },
+    {
+      "label": "night_drops_early_morning",
+      "description": "night ignores hours before 05:00",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_night_boundaries"
+      ]
+    },
+    {
+      "label": "night_round_down",
+      "description": "night surcharge floors instead of rounding half up",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_night_rounding"
+      ]
+    },
+    {
+      "label": "v2_final_drops_night",
+      "description": "v2 final_cents ignores night surcharge",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v2_night_boundaries"
+      ]
+    },
+    {
+      "label": "surge_default_cap",
+      "description": "unregistered zone defaults to 20000 bp",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_surge_math"
+      ]
+    },
+    {
+      "label": "surge_no_scale",
+      "description": "surge multiplies subtotal by bp directly",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_surge_math"
+      ]
+    },
+    {
+      "label": "surge_round_down",
+      "description": "surge floors instead of rounding half up",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_surge_rounding_edges"
+      ]
+    },
+    {
+      "label": "pre_drops_night",
+      "description": "v3 pre ignores night surcharge",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_surge_math"
+      ]
+    },
+    {
+      "label": "coupon_expiry_inclusive",
+      "description": "expires_at == at treated as expired",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_expiry_and_min_spend_boundaries"
+      ]
+    },
+    {
+      "label": "coupon_min_spend_inclusive",
+      "description": "pre == min_fare rejected",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_expiry_and_min_spend_boundaries"
+      ]
+    },
+    {
+      "label": "coupon_used_before_min_spend",
+      "description": "CouponUsed beats CouponMinSpend",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_priority_order"
+      ]
+    },
+    {
+      "label": "coupon_used_ignored",
+      "description": "used coupon accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_priority_order"
+      ]
+    },
+    {
+      "label": "coupon_pct_round_down",
+      "description": "PCT discount floors instead of rounding half up",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_pct_rounding"
+      ]
+    },
+    {
+      "label": "coupon_kind_swapped",
+      "description": "FIXED and PCT branches swapped",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_fixed_pct_and_cap"
+      ]
+    },
+    {
+      "label": "coupon_zero_cap_is_cap",
+      "description": "max_discount_cents == 0 treated as a zero cap",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_fixed_pct_and_cap"
+      ]
+    },
+    {
+      "label": "coupon_cap_ignored",
+      "description": "max_discount_cents cap not applied",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_fixed_pct_and_cap"
+      ]
+    },
+    {
+      "label": "min_fare_floor_dropped",
+      "description": "minimum fare floor dropped",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_surge_rounding_edges"
+      ]
+    },
+    {
+      "label": "min_fare_ignores_discount",
+      "description": "final ignores discount above the floor",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_coupon_fixed_pct_and_cap"
+      ]
+    },
+    {
+      "label": "discount_clamp_removed",
+      "description": "discount_cents may go negative under the floor",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_quote_v3_floor_without_coupon"
+      ]
+    },
+    {
+      "label": "create_ride_schema_none_allowed",
+      "description": "create_ride skips the schema-not-migrated guard",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_duplicate_and_version_errors"
+      ]
+    },
+    {
+      "label": "create_ride_version_gt_schema",
+      "description": "version > schema accepted up to +1",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_duplicate_and_version_errors"
+      ]
+    },
+    {
+      "label": "schedule_v3_allowed",
+      "description": "scheduling allowed from pricing version 3",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_schedule_rules_and_locked_price"
+      ]
+    },
+    {
+      "label": "schedule_lt_not_le",
+      "description": "scheduled_at == now accepted",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_schedule_rules_and_locked_price"
+      ]
+    },
+    {
+      "label": "schedule_price_uses_now",
+      "description": "scheduled ride priced at now instead of scheduled_at",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_schedule_rules_and_locked_price"
+      ]
+    },
+    {
+      "label": "create_ride_status_ongoing",
+      "description": "scheduled ride stored as ONGOING",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_create_ride_schedule_rules_and_locked_price"
+      ]
+    },
+    {
+      "label": "create_ride_created_at_scheduled",
+      "description": "created_at stores scheduled_at",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_migrate_gap_is_filled_without_data_loss"
+      ]
+    },
+    {
+      "label": "complete_too_early_inclusive",
+      "description": "complete at scheduled_at rejected as TooEarly",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_scheduled_too_early_boundary"
+      ]
+    },
+    {
+      "label": "complete_completed_allowed",
+      "description": "COMPLETED ride may be completed again",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_coupon_payout_and_earnings"
+      ]
+    },
+    {
+      "label": "complete_coupon_not_used",
+      "description": "complete_ride does not mark the coupon used",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_coupon_payout_and_earnings"
+      ]
+    },
+    {
+      "label": "payout_for_v3",
+      "description": "v3 rides also write driver_payouts",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_v3_no_payout_and_v1_v2_share_zero"
+      ]
+    },
+    {
+      "label": "payout_replace",
+      "description": "payout uses INSERT OR REPLACE (overwrites existing row)",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_payout_floor_and_idempotent_insert"
+      ]
+    },
+    {
+      "label": "payout_round_ceil",
+      "description": "driver share rounded up instead of floored",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_payout_floor_and_idempotent_insert"
+      ]
+    },
+    {
+      "label": "cancel_by_unchecked",
+      "description": "cancel_ride skips the canceller validation",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "cancel_driver_charged",
+      "description": "DRIVER cancellation is charged",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "cancel_v3_charged",
+      "description": "v3 cancellation is charged",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "scheduled_cancel_window_inclusive",
+      "description": "300s before scheduled treated as chargeable",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "ongoing_cancel_window_inclusive",
+      "description": "300s elapsed treated as chargeable",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "cancel_fee_not_stored",
+      "description": "cancel_fee_cents stored as 0",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "cancel_by_hardcoded",
+      "description": "cancelled_by always stored as RIDER",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_rules_by_version_and_window"
+      ]
+    },
+    {
+      "label": "earnings_counts_all_statuses",
+      "description": "driver_earnings counts every ride status",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_cancel_ride_does_not_consume_coupon_or_payout"
+      ]
+    },
+    {
+      "label": "earnings_v3_queries_payouts",
+      "description": "driver_earnings reads driver_payouts before schema 4",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_v3_no_payout_and_v1_v2_share_zero"
+      ]
+    },
+    {
+      "label": "earnings_share_zero",
+      "description": "driver_earnings share_cents always 0",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_complete_ride_coupon_payout_and_earnings"
+      ]
+    },
+    {
+      "label": "earnings_schema_none_share",
+      "description": "driver_earnings on empty schema returns share 1",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_driver_earnings_breakdown_and_readonly"
+      ]
+    },
+    {
+      "label": "compat_version_keys_int",
+      "description": "compat_report uses int keys for rides_by_version",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_compat_report_states_and_readonly"
+      ]
+    },
+    {
+      "label": "compat_total_completed_only",
+      "description": "compat_report sums only COMPLETED rides",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_compat_report_states_and_readonly"
+      ]
+    },
+    {
+      "label": "compat_none_total",
+      "description": "compat_report on empty schema reports total -1",
+      "module": "app/ride_fare_evolution.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "tests/test_outputs.py::test_compat_report_states_and_readonly"
+      ]
+    }
+  ]
+}

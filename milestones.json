@@ -1,0 +1,106 @@
+{
+  "task_id": "17145",
+  "title": "网约车计价多轮需求演进：里程计费→时长与夜间附加→高峰溢价与优惠券最低价→预约取消费与司机分成",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与表结构骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、SQLite ≥ 3.35、关键文件齐全；validate_structure.py 通过；v1 表结构（schema_migrations + rides）列序与 CHECK 约束、常量/异常/函数签名齐备、init_db 幂等且 schema_version 为 None",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py && python3 -m pytest tests/test_outputs.py -k 'init_db or public_constants or migrate_v1 or schema_check or v1_schema' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "v1→v4 迁移与 v1 里程计费",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "迁移幂等、MigrationRegression、UnknownVersion、空库 None、逐级与一次性迁移一致、缺口补齐不丢数据、迁移触发器故障原子回滚；v1 仅里程+起步价、距离向上取整、无最低价；quote 版本门槛",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'migrate or quote_v1 or version_gates' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "时长费与夜间附加",
+      "depends_on": [
+        "M2"
+      ],
+      "checkpoint": "分钟向上取整（0/59/60/61/120/121 秒）、23/5 点 UTC 边界（22:59:59/23:00:00/04:59:59/05:00:00、负时间戳）、20% 夜间附加四舍五入（进位与舍去）、v1 不启用、v2 无最低价/无溢价",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'v2_time or v2_night or night' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "高峰溢价、优惠券与最低价",
+      "depends_on": [
+        "M3"
+      ],
+      "checkpoint": "bp 10000..20000 上限与越界/类型守卫、溢价四舍五入且只乘 subtotal、FIXED/PCT 折扣与四舍五入、max_discount 封顶（0=不封顶）、CouponExpired/CouponMinSpend/CouponUsed 顺序与等号边界、1500 保底与 discount_cents 钳制",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'surge or coupon or floor' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "预约、取消费、分成与兼容报告",
+      "depends_on": [
+        "M4"
+      ],
+      "checkpoint": "v<4 FeatureUnavailable、scheduled_at<=now InvalidSchedule、按预约时刻锁价、TooEarly 等号边界、300 秒等号边界与 500 取消费、DRIVER/v3 免罚、80% 分成与幂等写入、driver_earnings/compat_report、SAVEPOINT 回滚与事务语义",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'schedule or cancel_ride or complete_ride or payout or earnings or compat or end_to_end or row_factory or multi_connection or caller_transaction or failed_calls or readonly or read_only' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全通过、全部语义变异体被杀（kill_rate 1.0）、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6/6 exit 0",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M2",
+      "to": "M3"
+    },
+    {
+      "from": "M3",
+      "to": "M4"
+    },
+    {
+      "from": "M4",
+      "to": "M5"
+    },
+    {
+      "from": "M4",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}
